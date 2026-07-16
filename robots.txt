@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: [Completar URL final]/sitemap.xml
