@@ -1,9 +1,8 @@
 /* =========================================================
-   GR DEVS — script principal
+   G&R DEVS — script principal
    Sin dependencias externas. Responsabilidades:
    1) menú mobile, 2) año del footer, 3) envío de contacto,
-   4) header sólido al scrollear, 5) reveal de contenido al
-      hacer scroll (respeta prefers-reduced-motion).
+   4) header sólido al scrollear.
    ========================================================= */
 
 document.addEventListener("DOMContentLoaded", function () {
@@ -11,7 +10,7 @@ document.addEventListener("DOMContentLoaded", function () {
   setupFooterYear();
   setupContactForm();
   setupHeaderScroll();
-  setupScrollReveal();
+  setupCopyButtons();
 });
 
 function setupMobileNav() {
@@ -65,7 +64,7 @@ function setupContactForm() {
     var empresa = form.empresa.value.trim();
     var mensaje = form.mensaje.value.trim();
 
-    var destinatario = "[Completar email]";
+    var destinatario = "renlopez08@gmail.com,gphgian@gmail.com";
     var asunto = "Consulta desde la web - " + nombre;
     var cuerpo =
       "Nombre: " + nombre + "\n" +
@@ -74,7 +73,7 @@ function setupContactForm() {
       "\nMensaje:\n" + mensaje;
 
     var mailtoUrl =
-      "mailto:" + encodeURIComponent(destinatario) +
+      "mailto:" + destinatario +
       "?subject=" + encodeURIComponent(asunto) +
       "&body=" + encodeURIComponent(cuerpo);
 
@@ -83,6 +82,39 @@ function setupContactForm() {
     if (note) {
       note.textContent = "Se abrió tu cliente de correo con la consulta cargada. Si no se abrió, escribinos directamente a " + destinatario + ".";
     }
+  });
+}
+
+/**
+ * Botones "Copiar" junto a cada email: alternativa para quien
+ * no tiene un cliente de correo predeterminado y por eso mailto:
+ * no le abre nada al hacer clic.
+ */
+function setupCopyButtons() {
+  var buttons = document.querySelectorAll(".copy-btn");
+
+  buttons.forEach(function (button) {
+    var defaultLabel = button.textContent;
+    var value = button.dataset.copyValue;
+
+    button.addEventListener("click", function () {
+      function showCopied() {
+        button.textContent = "¡Copiado!";
+        button.classList.add("is-copied");
+        setTimeout(function () {
+          button.textContent = defaultLabel;
+          button.classList.remove("is-copied");
+        }, 1500);
+      }
+
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(value).then(showCopied, function () {
+          window.prompt("Copiá el email:", value);
+        });
+      } else {
+        window.prompt("Copiá el email:", value);
+      }
+    });
   });
 }
 
@@ -114,51 +146,4 @@ function setupHeaderScroll() {
   );
 
   update();
-}
-
-/**
- * Reveal genérico al hacer scroll: cualquier elemento con
- * data-reveal se anima una sola vez al entrar en viewport.
- * El stagger entre hermanos (misma lista/grilla) se calcula
- * acá, así una tarjeta nueva agregada al HTML hereda el
- * comportamiento sin tocar CSS ni este archivo.
- */
-function setupScrollReveal() {
-  var items = document.querySelectorAll("[data-reveal]");
-  if (!items.length) return;
-
-  var prefersReducedMotion = window.matchMedia(
-    "(prefers-reduced-motion: reduce)"
-  ).matches;
-
-  if (prefersReducedMotion || !("IntersectionObserver" in window)) {
-    items.forEach(function (el) {
-      el.classList.add("is-visible");
-    });
-    return;
-  }
-
-  var siblingIndex = new Map();
-  items.forEach(function (el) {
-    var parent = el.parentElement;
-    var index = siblingIndex.get(parent) || 0;
-    el.style.transitionDelay = index * 90 + "ms";
-    siblingIndex.set(parent, index + 1);
-  });
-
-  var observer = new IntersectionObserver(
-    function (entries) {
-      entries.forEach(function (entry) {
-        if (entry.isIntersecting) {
-          entry.target.classList.add("is-visible");
-          observer.unobserve(entry.target);
-        }
-      });
-    },
-    { threshold: 0.15, rootMargin: "0px 0px -40px 0px" }
-  );
-
-  items.forEach(function (el) {
-    observer.observe(el);
-  });
 }
