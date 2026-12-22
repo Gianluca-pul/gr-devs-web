@@ -3,44 +3,49 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>G&amp;R DEVS — Desarrollo de software para negocios</title>
-  <meta name="description" content="G&R DEVS desarrolla software a medida para pymes, comercios y profesionales. Alcance claro, entregas concretas, trato directo." />
+  <title>GR Devs — Soluciones tecnológicas para negocios</title>
+  <meta name="description" content="GR Devs: soluciones tecnológicas para negocios. Sistemas de gestión, páginas web, tiendas online, automatizaciones e integraciones para empresas, comercios, emprendimientos y profesionales." />
   <meta name="robots" content="index, follow" />
 
   <!-- Open Graph básico -->
-  <meta property="og:title" content="G&amp;R DEVS — Desarrollo de software para negocios" />
-  <meta property="og:description" content="Desarrollo de software a medida para pymes, comercios y profesionales, con soporte post-entrega incluido." />
+  <meta property="og:title" content="GR Devs — Soluciones tecnológicas para negocios" />
+  <meta property="og:description" content="Sistemas de gestión, páginas web, tiendas online, automatizaciones e integraciones para empresas, comercios, emprendimientos y profesionales de Montevideo y Tacuarembó." />
   <meta property="og:type" content="website" />
   <meta property="og:locale" content="es_AR" />
 
-  <link rel="icon" type="image/png" href="assets/favicon.png" />
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
   <link rel="preload" href="assets/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="css/styles.css" />
+  <!-- Las animaciones de entrada solo se preparan si hay JavaScript: sin él, se ve todo igual -->
+  <script>document.documentElement.classList.add("js");</script>
 </head>
 <body>
 
   <a class="skip-link" href="#contenido">Saltar al contenido</a>
 
-  <header class="site-header" id="siteHeader">
-    <div class="container header-inner">
-      <a class="logo" href="#inicio" aria-label="G&R DEVS — inicio">
-        <img class="logo-img" src="assets/logo.png" alt="" />
-        <span class="logo-word"><strong>G&amp;R</strong> DEVS</span>
-      </a>
+  <header class="site-header">
+    <a class="logo" href="#inicio" aria-label="GR Devs — inicio">
+      <img class="logo-img" src="assets/logo-gr.svg" alt="" />
+      <span class="logo-word"><strong>GR</strong> Devs</span>
+    </a>
 
-      <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="mainNav" aria-label="Abrir menú de navegación">
-        <span class="nav-toggle-bar"></span>
-        <span class="nav-toggle-bar"></span>
-        <span class="nav-toggle-bar"></span>
+    <div class="island" id="island">
+      <button type="button" class="island-toggle" id="navToggle" aria-expanded="false" aria-controls="mainNav">
+        <span class="island-dot" aria-hidden="true"></span>
+        <span><span class="visually-hidden">Menú. Estás en: </span><span id="islandCurrent">Inicio</span></span>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" /></svg>
       </button>
 
       <nav class="main-nav" id="mainNav" aria-label="Navegación principal">
+        <span class="nav-pill" id="navPill" aria-hidden="true"></span>
         <ul>
           <li><a href="#inicio">Inicio</a></li>
-          <li><a href="#nosotros">Sobre nosotros</a></li>
+          <li><a href="#servicios">Servicios</a></li>
           <li><a href="#proceso">Cómo trabajamos</a></li>
-          <li><a href="#clientes">Clientes</a></li>
-          <li><a href="#contacto" class="nav-cta">Contacto</a></li>
+          <li><a href="#numeros">En números</a></li>
+          <li><a href="#nosotros">Sobre nosotros</a></li>
+          <li><a href="#clientes">Proyectos</a></li>
+          <li><a href="#contacto">Contacto</a></li>
         </ul>
       </nav>
     </div>
@@ -50,269 +55,551 @@
 
     <!-- HERO -->
     <section id="inicio" class="hero">
-      <img class="hero-logo" src="assets/logo.png" alt="" aria-hidden="true" />
-      <div class="container hero-inner">
-        <p class="kicker kicker-inverse">Desarrollo de software</p>
-        <h1>G&amp;R DEVS</h1>
-        <p class="hero-subtitle">Desarrollo de software para negocios.</p>
-        <p class="hero-text">
-          Somos un equipo de dos desarrolladores. Construimos sistemas y herramientas digitales
-          a medida para pymes, comercios y profesionales, con alcance definido por escrito y
-          entregas concretas.
-        </p>
-        <div class="hero-actions">
-          <a href="#contacto" class="btn btn-primary btn-lg">Contactanos</a>
-          <a href="#servicios" class="btn btn-secondary-inverse">Ver servicios</a>
+      <div class="hero-inner">
+
+        <div class="hero-copy">
+          <h1>GR Devs</h1>
+          <p class="hero-subtitle">Soluciones tecnológicas para negocios.</p>
+          <p class="hero-text">
+            No nos limitamos a hacer páginas web: identificamos problemas reales de empresas,
+            comercios, emprendimientos y profesionales, y desarrollamos soluciones tecnológicas
+            que les permiten trabajar mejor.
+          </p>
+          <p class="kicker kicker-inverse">Práctico · Accesible · Profesional</p>
+          <div class="hero-actions">
+            <a href="#servicios" class="btn btn-primary btn-lg">Ver servicios</a>
+          </div>
         </div>
+
+        <div class="hero-side">
+          <!-- Isotipo en vector. Cada cable es un <path> para que js/main.js pueda hacer
+               correr la corriente de punta a punta (del primer punto al último). -->
+          <svg class="hero-logo" id="heroLogo" viewBox="247 203 760 803" aria-hidden="true" focusable="false">
+            <g class="wires">
+              <path stroke-width="24" d="M627,414.5 H514 L370,557 V651 L459,742.5 H576 L619,699 V592.5 H540 L528,597" />
+              <path stroke-width="25" d="M613,503.5 H501 L435,571 V642 L470,675.5 H569" />
+              <path stroke-width="25" d="M962,737 L936,752.5 H872 L732,615 V592.5 H854 L872,568 L810,503.5 H678.5 V837" />
+              <path stroke-width="16" d="M340,392 L350,375 A330,330 0 0 1 523,261.5 L540.5,266" />
+              <path stroke-width="16" d="M713,266 L731,261.5 A330,330 0 0 1 904,375 L914,392" />
+              <path stroke-width="16" d="M298,464 L286,478 A365,365 0 0 0 284,732 L292,737" />
+              <path stroke-width="16" d="M955,464 L968,478 A365,365 0 0 1 970,732 L962,737" />
+              <path stroke-width="16" d="M541,956 L523,953 A335,335 0 0 1 345,835 L333,811" />
+              <path stroke-width="16" d="M920,811 L909,835 A335,335 0 0 1 731,953 L715,956" />
+              <path stroke-width="16" d="M298,463.5 H386 L441,407 V345 H539.5 V266" />
+              <path stroke-width="17" d="M711.5,266 V406 L810,503.5" />
+              <path stroke-width="16" d="M955,464 H853 L787,399 V348" />
+              <path stroke-width="21" d="M626.5,237 V415" />
+              <path stroke-width="20" d="M626,972 V784" />
+              <path stroke-width="16" d="M315,570 L330,567 H370" />
+              <path stroke-width="16" d="M309,655 H370" />
+              <path stroke-width="16" d="M292,737 H369 L441,809 H562 V880 H472" />
+              <path stroke-width="16" d="M940,568 V656 H860" />
+              <path stroke-width="16" d="M777,895 V768" />
+            </g>
+            <g class="nodes">
+              <circle cx="627" cy="415" r="27" />
+              <circle cx="528" cy="597" r="20" />
+              <circle cx="613" cy="504" r="22" />
+              <circle cx="679" cy="837" r="22" />
+              <circle cx="962" cy="737" r="22" />
+              <circle cx="340" cy="392" r="22" />
+              <circle cx="540.5" cy="266" r="21.5" />
+              <circle cx="713" cy="266" r="21" />
+              <circle cx="914" cy="392" r="22" />
+              <circle cx="298" cy="464" r="21.5" />
+              <circle cx="292" cy="737" r="21.5" />
+              <circle cx="955" cy="464" r="22" />
+              <circle cx="541" cy="956" r="22" />
+              <circle cx="333" cy="811" r="22" />
+              <circle cx="920" cy="811" r="22" />
+              <circle cx="715" cy="956" r="22" />
+              <circle cx="787" cy="348" r="20" />
+              <circle cx="627" cy="237" r="27" />
+              <circle cx="627" cy="784" r="21.5" />
+              <circle cx="627" cy="972" r="27" />
+              <circle cx="315" cy="570" r="20" />
+              <circle cx="309" cy="655" r="14.5" />
+              <circle cx="472" cy="880" r="20" />
+              <circle cx="940" cy="568" r="19" />
+              <circle cx="860" cy="656" r="19" />
+              <circle cx="777" cy="895" r="11" />
+              <circle cx="777" cy="768" r="20" />
+            </g>
+          </svg>
+
+          <div class="hero-contact">
+            <h2>Contáctenos</h2>
+            <ul class="social-list">
+              <li>
+                <a href="https://wa.me/59891669505" target="_blank" rel="noopener" aria-label="WhatsApp">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21l1.65-3.8a9 9 0 1 1 3.4 2.9L3 21" /><path d="M9 10a.5.5 0 0 0 1 0V9a.5.5 0 0 0-1 0v1a5 5 0 0 0 5 5h1a.5.5 0 0 0 0-1h-1a.5.5 0 0 0 0 1" /></svg>
+                </a>
+              </li>
+              <!-- PENDIENTE: falta el link de Instagram. Cambiar el <span> por <a href="..."> como en WhatsApp. -->
+              <li>
+                <span role="img" aria-label="Instagram">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4" /><circle cx="12" cy="12" r="3" /><path d="M16.5 7.5v.01" /></svg>
+                </span>
+              </li>
+              <!-- PENDIENTE: falta el link de Facebook. Cambiar el <span> por <a href="..."> como en WhatsApp. -->
+              <li>
+                <span role="img" aria-label="Facebook">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10v4h3v7h4v-7h3l1-4h-4V8a1 1 0 0 1 1-1h3V3h-3a5 5 0 0 0-5 5v2H7" /></svg>
+                </span>
+              </li>
+              <li>
+                <a href="mailto:renlopez08@gmail.com,gphgian@gmail.com" aria-label="Gmail">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 20h3a1 1 0 0 0 1-1V5a1 1 0 0 0-1-1h-3v16" /><path d="M5 20h3V4H5a1 1 0 0 0-1 1v14a1 1 0 0 0 1 1" /><path d="M16 4l-4 4-4-4" /><path d="M4 6.5l8 7.5 8-7.5" /></svg>
+                </a>
+              </li>
+            </ul>
+          </div>
+        </div>
+
       </div>
     </section>
 
     <!-- SERVICIOS -->
-    <section id="servicios" class="section section-alt">
-      <div class="container">
-        <div class="section-head">
-          <p class="kicker">Qué ofrecemos</p>
-          <h2>Servicios</h2>
-        </div>
-
-        <div class="services-list">
-
-          <article class="service-row">
-            <div class="service-row-head">
-              <h3>Desarrollo de software a medida</h3>
-              <p class="service-problem">
-                Para cuando tu negocio necesita un sistema, aplicación o herramienta digital que
-                no existe todavía, y las soluciones genéricas del mercado no cubren el problema.
-                Nos adaptamos a la necesidad puntual de cada cliente, no a un paquete cerrado.
-              </p>
-              <a href="#contacto" class="btn btn-outline">Consultar por este servicio</a>
-            </div>
-            <div class="service-row-body">
-              <div>
-                <h4>Incluye</h4>
-                <ul>
-                  <li>Relevamiento y definición de alcance</li>
-                  <li>Diseño técnico y desarrollo</li>
-                  <li>Pruebas y entrega</li>
-                  <li>Implementación inicial</li>
-                  <li>Soporte post-entrega durante 2 meses</li>
-                </ul>
-              </div>
-              <div>
-                <h4>No incluye</h4>
-                <ul>
-                  <li>Soporte indefinido más allá de los 2 meses posteriores a la entrega</li>
-                  <li>Contenido (textos o imágenes), salvo acuerdo explícito</li>
-                  <li>Licencias de terceros (hosting, dominios, APIs pagas)</li>
-                </ul>
-              </div>
-            </div>
-          </article>
-
-        </div>
+    <section id="servicios" class="section">
+      <div class="section-head">
+        <p class="kicker">Qué ofrecemos</p>
+        <h2>Servicios</h2>
+        <p class="section-intro">
+          Cada solución se adapta al problema de tu negocio. Primero entendemos qué necesitás
+          y después te pasamos el presupuesto por escrito.
+        </p>
       </div>
+
+      <div class="needs" role="group" aria-labelledby="needsTitle">
+        <h3 id="needsTitle">¿Qué necesitás?</h3>
+        <div class="chips" id="needs">
+          <button type="button" class="chip" data-need="gestion" aria-pressed="false">Ordenar mi negocio</button>
+          <button type="button" class="chip" data-need="web" aria-pressed="false">Tener mi página</button>
+          <button type="button" class="chip" data-need="tienda" aria-pressed="false">Vender por internet</button>
+          <button type="button" class="chip" data-need="automatizacion" aria-pressed="false">Dejar de repetir tareas</button>
+          <button type="button" class="chip" data-need="integracion" aria-pressed="false">Conectar lo que ya uso</button>
+          <button type="button" class="chip" data-need="mantenimiento" aria-pressed="false">Que siga funcionando</button>
+          <button type="button" class="chip" data-need="mejora" aria-pressed="false">Mejorar lo que ya tengo</button>
+        </div>
+        <p class="visually-hidden" id="needsStatus" role="status"></p>
+      </div>
+
+      <ul class="bento services" id="services">
+          <li class="card service service-gestion" id="servicio-gestion" data-reveal>
+            <div class="art">
+              <svg viewBox="0 0 640 560" aria-hidden="true" focusable="false">
+                <rect class="art-ghost" x="24" y="34" width="152" height="56" rx="12" transform="rotate(-12 100 62)" />
+                <rect class="art-ghost" x="170" y="14" width="152" height="56" rx="12" transform="rotate(8 246 42)" />
+                <rect class="art-ghost" x="318" y="40" width="152" height="56" rx="12" transform="rotate(-7 394 68)" />
+                <rect class="art-ghost" x="440" y="18" width="152" height="56" rx="12" transform="rotate(12 516 46)" />
+                <rect class="art-ghost" x="60" y="118" width="152" height="56" rx="12" transform="rotate(9 136 146)" />
+                <rect class="art-ghost" x="226" y="108" width="152" height="56" rx="12" transform="rotate(-13 302 136)" />
+                <rect class="art-ghost" x="420" y="112" width="152" height="56" rx="12" transform="rotate(8 496 140)" />
+                <rect class="art-ghost" x="138" y="170" width="152" height="56" rx="12" transform="rotate(-5 214 198)" />
+                <rect class="art-ghost" x="322" y="172" width="152" height="56" rx="12" transform="rotate(6 398 200)" />
+                <path class="art-line art-line-strong" d="M308,266 l12,11 l12,-11 M308,284 l12,11 l12,-11" />
+                <g class="art-card" style="--dx: 26px; --dy: -207px; --r: 9deg; --i: 0"><rect x="15" y="318" width="190" height="70" rx="14" /><circle class="s1" cx="41" cy="343" r="9" /><path d="M63,343 H175 M35,367 H145" /></g>
+                <g class="art-card" style="--dx: -74px; --dy: -311px; --r: 8deg; --i: 1"><rect x="225" y="318" width="190" height="70" rx="14" /><circle class="s2" cx="251" cy="343" r="9" /><path d="M273,343 H385 M245,367 H355" /></g>
+                <g class="art-card" style="--dx: -34px; --dy: -213px; --r: 8deg; --i: 2"><rect x="435" y="318" width="190" height="70" rx="14" /><circle class="s3" cx="461" cy="343" r="9" /><path d="M483,343 H595 M455,367 H565" /></g>
+                <g class="art-card" style="--dx: -10px; --dy: -373px; --r: -12deg; --i: 3"><rect x="15" y="400" width="190" height="70" rx="14" /><circle class="s1" cx="41" cy="425" r="9" /><path d="M63,425 H175 M35,449 H145" /></g>
+                <g class="art-card" style="--dx: -106px; --dy: -237px; --r: -5deg; --i: 4"><rect x="225" y="400" width="190" height="70" rx="14" /><circle class="s2" cx="251" cy="425" r="9" /><path d="M273,425 H385 M245,449 H355" /></g>
+                <g class="art-card" style="--dx: -14px; --dy: -389px; --r: 12deg; --i: 5"><rect x="435" y="400" width="190" height="70" rx="14" /><circle class="s3" cx="461" cy="425" r="9" /><path d="M483,425 H595 M455,449 H565" /></g>
+                <g class="art-card" style="--dx: 284px; --dy: -449px; --r: -7deg; --i: 6"><rect x="15" y="482" width="190" height="70" rx="14" /><circle class="s1" cx="41" cy="507" r="9" /><path d="M63,507 H175 M35,531 H145" /></g>
+                <g class="art-card" style="--dx: -18px; --dy: -381px; --r: -13deg; --i: 7"><rect x="225" y="482" width="190" height="70" rx="14" /><circle class="s2" cx="251" cy="507" r="9" /><path d="M273,507 H385 M245,531 H355" /></g>
+                <g class="art-card" style="--dx: -132px; --dy: -317px; --r: 6deg; --i: 8"><rect x="435" y="482" width="190" height="70" rx="14" /><circle class="s3" cx="461" cy="507" r="9" /><path d="M483,507 H595 M455,531 H565" /></g>
+              </svg>
+            </div>
+            <h3>Sistemas de gestión personalizados</h3>
+            <p>Para ordenar clientes, stock, ventas y otros procesos que hoy se hacen a mano o de forma desordenada.</p>
+          </li>
+          <li class="card service service-web" id="servicio-web" data-reveal>
+            <div class="art">
+              <svg viewBox="36 4 248 162" aria-hidden="true" focusable="false">
+                <g class="art-pop" style="--i: 0"><rect class="art-box" x="86" y="8" width="148" height="26" rx="13" /><circle class="art-line" cx="103" cy="20" r="5" /><path class="art-line" d="M107,24 l4,4 M120,21 H190" /></g>
+                <g class="art-pop" style="--i: 1"><rect class="art-box" x="44" y="46" width="232" height="116" rx="12" /><path class="art-line" d="M44,66 H276" /><circle class="s2" cx="58" cy="56" r="3" /><circle class="s4" cx="68" cy="56" r="3" /><circle class="s3" cx="78" cy="56" r="3" /></g>
+                <rect class="art-pop s1" style="--i: 2" x="58" y="78" width="98" height="46" rx="8" />
+                <path class="art-pop art-line art-line-strong" style="--i: 3" d="M172,86 H258 M172,101 H246 M172,116 H228" />
+                <g class="art-pop" style="--i: 4"><rect class="art-fill" x="58" y="134" width="60" height="16" rx="6" /><rect class="art-fill" x="128" y="134" width="60" height="16" rx="6" /><rect class="art-fill" x="198" y="134" width="60" height="16" rx="6" /></g>
+              </svg>
+            </div>
+            <h3>Páginas web</h3>
+            <p>Un sitio propio para presentar tu negocio y que te encuentren.</p>
+          </li>
+          <li class="card service service-tienda" id="servicio-tienda" data-reveal>
+            <div class="art">
+              <svg viewBox="8 22 296 126" aria-hidden="true" focusable="false">
+                <g class="art-pop" style="--i: 0"><rect class="art-box" x="18" y="34" width="62" height="102" rx="12" /><circle class="art-line" cx="49" cy="68" r="15" /><path class="art-line" d="M32,106 H66 M32,119 H54" /></g>
+                <g class="art-pop" style="--i: 1"><rect class="art-box art-box-on" x="90" y="34" width="62" height="102" rx="12" /><path class="s1" d="M111,54 l-11,8 l5,9 l5,-2 V86 H132 V69 l5,2 l5,-9 l-11,-8 q-10,7 -20,0z" /><path class="art-line" d="M104,106 H138 M104,119 H126" /></g>
+                <path class="art-draw art-dash" pathLength="1" d="M160,85 H216" />
+                <path class="art-line" d="M210,78 l8,7 l-8,7" />
+                <g class="art-pop" style="--i: 3"><path class="art-line art-line-strong" d="M247,66 V58 a16,16 0 0 1 32,0 V66" /><path class="art-box" d="M236,66 H290 l5,58 a10,10 0 0 1 -10,11 H241 a10,10 0 0 1 -10,-11z" /></g>
+                <g class="art-pop" style="--i: 5"><circle class="s3" cx="263" cy="100" r="15" /><path class="art-check" d="M257,100 l4,4 l7,-8" /></g>
+              </svg>
+            </div>
+            <h3>Tiendas online</h3>
+            <p>Venta por internet con dominio propio, pagos en línea y un panel para manejar productos y publicaciones.</p>
+          </li>
+          <li class="card service service-automatizacion" id="servicio-automatizacion" data-reveal>
+            <div class="art">
+              <svg viewBox="14 14 298 146" aria-hidden="true" focusable="false">
+                <path class="art-track" d="M28,34 H262 A26,26 0 0 1 262,86 H58 A26,26 0 0 0 58,138 H284" />
+                <path class="art-draw art-route" pathLength="1" d="M28,34 H262 A26,26 0 0 1 262,86 H58 A26,26 0 0 0 58,138 H284" />
+                <circle class="art-stop" cx="28" cy="34" r="8" />
+                <g class="art-pop" style="--i: 3"><circle class="s1" cx="150" cy="34" r="14" /><path class="art-check" d="M144,34 l4,4 l7,-8" /></g>
+                <g class="art-pop" style="--i: 7"><circle class="s1" cx="170" cy="86" r="14" /><path class="art-check" d="M164,86 l4,4 l7,-8" /></g>
+                <g class="art-pop" style="--i: 11"><circle class="s1" cx="150" cy="138" r="14" /><path class="art-check" d="M144,138 l4,4 l7,-8" /></g>
+                <g class="art-pop" style="--i: 14"><circle class="s3" cx="290" cy="138" r="16" /><path class="art-check" d="M284,138 l4,4 l7,-8" /></g>
+              </svg>
+            </div>
+            <h3>Automatizaciones</h3>
+            <p>Tareas repetitivas que pasan a hacerse solas, para ganar tiempo y evitar errores.</p>
+          </li>
+          <li class="card service service-integracion" id="servicio-integracion" data-reveal>
+            <div class="art">
+              <svg viewBox="46 26 228 118" aria-hidden="true" focusable="false">
+                <g class="art-join" style="--dx: 38px"><path class="s2" d="M160,38 H252 a12,12 0 0 1 12,12 V120 a12,12 0 0 1 -12,12 H160 V101 a17,17 0 1 0 0,-32 V38z" /><path class="art-glyph" d="M206,72 H242 M206,86 H242 M206,100 H230" /></g>
+                <g class="art-join" style="--dx: -38px"><path class="s1" d="M68,38 H155 V69 a17,17 0 1 1 0,32 V132 H68 a12,12 0 0 1 -12,-12 V50 a12,12 0 0 1 12,-12z" /><path class="art-glyph" d="M78,72 H126 M78,86 H126 M78,100 H108" /></g>
+              </svg>
+            </div>
+            <h3>Integraciones entre plataformas</h3>
+            <p>Conectamos las herramientas que ya usás para que compartan la información sin cargarla dos veces.</p>
+          </li>
+          <li class="card service service-mantenimiento" id="servicio-mantenimiento" data-reveal>
+            <div class="art">
+              <svg viewBox="8 18 508 134" aria-hidden="true" focusable="false">
+                <path class="art-grid" d="M20,24 V146 M60,24 V146 M100,24 V146 M140,24 V146 M180,24 V146 M220,24 V146 M260,24 V146 M300,24 V146 M340,24 V146 M380,24 V146 M420,24 V146 M460,24 V146 M500,24 V146" />
+                <path class="art-draw art-pulse" pathLength="1" d="M12,92 h52 l10,-14 l10,14 h12 l8,14 l14,-62 l14,74 l10,-26 h22 h52 l10,-14 l10,14 h12 l8,14 l14,-62 l14,74 l10,-26 h22 h52 l10,-14 l10,14 h12 l8,14 l14,-62 l14,74 l10,-26 h22 H492" />
+                <g class="art-pop" style="--i: 14"><circle class="art-halo" cx="496" cy="92" r="15" /><circle class="s3" cx="496" cy="92" r="8" /></g>
+              </svg>
+            </div>
+            <h3>Mantenimiento y soporte</h3>
+            <p>Trabajo continuo para que tu solución siga funcionando, y ayuda para usarla en el día a día.</p>
+          </li>
+          <li class="card service service-mejora" id="servicio-mejora" data-reveal>
+            <div class="art">
+              <svg viewBox="14 10 564 142" aria-hidden="true" focusable="false">
+                <g class="art-fill"><rect x="26" y="22" width="80" height="54" rx="12" /><rect x="118" y="22" width="80" height="54" rx="12" /><rect x="210" y="22" width="80" height="54" rx="12" /><rect x="394" y="22" width="80" height="54" rx="12" /><rect x="486" y="22" width="80" height="54" rx="12" /><rect x="26" y="88" width="80" height="54" rx="12" /><rect x="118" y="88" width="80" height="54" rx="12" /><rect x="210" y="88" width="80" height="54" rx="12" /><rect x="302" y="88" width="80" height="54" rx="12" /><rect x="394" y="88" width="80" height="54" rx="12" /></g>
+                <rect class="art-ghost" x="302" y="22" width="80" height="54" rx="12" />
+                <g class="art-drop" style="--i: 0"><rect class="s1" x="302" y="22" width="80" height="54" rx="12" /><path class="art-check" d="M342,40 v18 M333,49 h18" /></g>
+                <rect class="art-ghost" x="486" y="88" width="80" height="54" rx="12" />
+                <g class="art-drop" style="--i: 1"><rect class="s1" x="486" y="88" width="80" height="54" rx="12" /><path class="art-check" d="M526,106 v18 M517,115 h18" /></g>
+              </svg>
+            </div>
+            <h3>Mejoras de sistemas existentes</h3>
+            <p>Cambios y nuevas funciones sobre un sistema que ya tenés, presupuestados por separado.</p>
+          </li>
+      </ul>
+
+      <a href="#contacto" class="btn btn-glass">Consultar por un servicio</a>
     </section>
 
     <!-- PROCESO -->
     <section id="proceso" class="section">
-      <div class="container">
-        <div class="section-head">
-          <p class="kicker">Cómo trabajamos</p>
-          <h2>Un proceso simple, igual para todos los proyectos</h2>
-        </div>
+      <div class="section-head">
+        <p class="kicker">Cómo trabajamos</p>
+        <h2>De la primera charla a la entrega</h2>
+      </div>
 
-        <div class="process-grid">
-          <div class="process-item">
-            <span class="process-number">01</span>
-            <div>
-              <h3>Contacto inicial</h3>
-              <p>Nos escribís, contás el problema y agendamos una primera conversación.</p>
-            </div>
+      <div class="card process" id="process" data-reveal>
+        <div class="process-top">
+          <div class="ring ring-steps">
+            <svg viewBox="0 0 120 120" aria-hidden="true" focusable="false">
+              <mask id="maskSteps" maskUnits="userSpaceOnUse" x="0" y="0" width="120" height="120"><circle class="ring-mask" cx="60" cy="60" r="51" pathLength="6" /></mask>
+              <circle class="ring-track" cx="60" cy="60" r="51" pathLength="6" />
+              <circle class="ring-fill" cx="60" cy="60" r="51" pathLength="6" mask="url(#maskSteps)" />
+            </svg>
+            <p class="ring-label" id="stepStatus" role="status"><span>Paso</span> <strong><span id="stepCurrent">1</span> de 6</strong></p>
           </div>
-          <div class="process-item">
-            <span class="process-number">02</span>
-            <div>
+
+          <div class="step-panels">
+            <div class="step-panel is-active" id="paso-1" role="tabpanel" aria-labelledby="tab-paso-1">
+              <h3>Primer contacto</h3>
+              <p>Nos escribís, nos contás qué necesitás y coordinamos una reunión.</p>
+            </div>
+            <div class="step-panel" id="paso-2" role="tabpanel" aria-labelledby="tab-paso-2">
               <h3>Relevamiento</h3>
-              <p>Entendemos el problema en detalle: objetivos, usuarios, flujos e integraciones necesarias.</p>
+              <p>Entendemos cómo funciona tu negocio y qué hay que resolver: objetivos, usuarios y procesos.</p>
             </div>
-          </div>
-          <div class="process-item">
-            <span class="process-number">03</span>
-            <div>
-              <h3>Propuesta</h3>
+            <div class="step-panel" id="paso-3" role="tabpanel" aria-labelledby="tab-paso-3">
+              <h3>Análisis de viabilidad</h3>
+              <p>Vemos cuál es la mejor solución y si podemos hacerla bien en el plazo que necesitás.</p>
+            </div>
+            <div class="step-panel" id="paso-4" role="tabpanel" aria-labelledby="tab-paso-4">
+              <h3>Presupuesto</h3>
               <p>Te enviamos alcance, plazo y precio por escrito. Sin sorpresas ni letra chica.</p>
             </div>
-          </div>
-          <div class="process-item">
-            <span class="process-number">04</span>
-            <div>
-              <h3>Desarrollo</h3>
-              <p>Construimos el proyecto por hitos, con checkpoints periódicos de avance.</p>
+            <div class="step-panel" id="paso-5" role="tabpanel" aria-labelledby="tab-paso-5">
+              <h3>Desarrollo y pruebas</h3>
+              <p>Construimos la solución por etapas, te mostramos los avances y la probamos antes de entregarla.</p>
+            </div>
+            <div class="step-panel" id="paso-6" role="tabpanel" aria-labelledby="tab-paso-6">
+              <h3>Entrega y después</h3>
+              <p>Entregamos con accesos y documentación de uso. Después podemos seguir con mantenimiento, soporte y mejoras.</p>
             </div>
           </div>
-          <div class="process-item">
-            <span class="process-number">05</span>
-            <div>
-              <h3>Entrega</h3>
-              <p>Entrega formal del sistema, accesos y documentación básica de uso.</p>
-            </div>
-          </div>
-          <div class="process-item">
-            <span class="process-number">06</span>
-            <div>
-              <h3>Soporte post-entrega</h3>
-              <p>Durante 2 meses corregimos errores y ajustamos el sistema al uso real.</p>
-            </div>
-          </div>
+
+          <button type="button" class="btn btn-primary" id="stepNext">Siguiente paso</button>
         </div>
+
+        <div class="timeline" id="timeline" role="tablist" aria-label="Los 6 pasos">
+          <span class="timeline-line" aria-hidden="true"><i></i></span>
+          <button type="button" class="step-tab" role="tab" id="tab-paso-1" aria-controls="paso-1" aria-selected="true"><span class="step-number">1</span><span class="step-name">Primer contacto</span></button>
+          <button type="button" class="step-tab" role="tab" id="tab-paso-2" aria-controls="paso-2" aria-selected="false" tabindex="-1"><span class="step-number">2</span><span class="step-name">Relevamiento</span></button>
+          <button type="button" class="step-tab" role="tab" id="tab-paso-3" aria-controls="paso-3" aria-selected="false" tabindex="-1"><span class="step-number">3</span><span class="step-name">Análisis de viabilidad</span></button>
+          <button type="button" class="step-tab" role="tab" id="tab-paso-4" aria-controls="paso-4" aria-selected="false" tabindex="-1"><span class="step-number">4</span><span class="step-name">Presupuesto</span></button>
+          <button type="button" class="step-tab" role="tab" id="tab-paso-5" aria-controls="paso-5" aria-selected="false" tabindex="-1"><span class="step-number">5</span><span class="step-name">Desarrollo y pruebas</span></button>
+          <button type="button" class="step-tab" role="tab" id="tab-paso-6" aria-controls="paso-6" aria-selected="false" tabindex="-1"><span class="step-number">6</span><span class="step-name">Entrega y después</span></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- EN NÚMEROS: solo datos que ya están en el resto de la página -->
+    <section id="numeros" class="section">
+      <div class="section-head">
+        <p class="kicker">De un vistazo</p>
+        <h2>En números</h2>
+      </div>
+
+      <div class="bento numbers">
+        <article class="card number-clients" data-reveal>
+          <h3><strong class="big">Más de 500</strong> clientes, de fichas de papel a un sistema</h3>
+          <div class="inner">
+            <div class="dots" role="img" aria-label="Grilla de 500 puntos, uno por cliente, que pasan de papel a sistema"><i></i></div>
+            <ul class="legend">
+              <li><i class="legend-off"></i>En fichas de papel</li>
+              <li><i class="legend-on"></i>En el sistema</li>
+            </ul>
+          </div>
+          <p>ReSecondHand resolvió con nosotros la gestión de más de 500 clientes que llevaba en fichas de papel.</p>
+        </article>
+
+        <article class="card number-hours" data-reveal>
+          <h3>Respuesta</h3>
+          <div class="ring ring-hours">
+            <svg viewBox="0 0 120 120" aria-hidden="true" focusable="false">
+              <mask id="maskHours" maskUnits="userSpaceOnUse" x="0" y="0" width="120" height="120"><circle class="ring-mask" cx="60" cy="60" r="51" pathLength="24" /></mask>
+              <circle class="ring-track" cx="60" cy="60" r="51" pathLength="24" />
+              <circle class="ring-fill" cx="60" cy="60" r="51" pathLength="24" mask="url(#maskHours)" />
+            </svg>
+            <p class="ring-label"><strong>24</strong> <span>horas hábiles</span></p>
+          </div>
+          <p>Respondemos dentro de las 24 horas hábiles.</p>
+        </article>
+
+        <article class="card number-map" data-reveal>
+          <h3>Montevideo y Tacuarembó</h3>
+          <svg class="map" viewBox="-6 -4 246 270" role="img" aria-label="Mapa de Uruguay con Montevideo y Tacuarembó marcados">
+            <path class="map-land" d="M39.2,9.9 L63.2,4.7 L74.1,6.2 L88.5,20.3 L108.1,40.6 L108.6,56.2 L128.6,45.8 L141.7,64.5 L159.1,74.9 L176.1,85.8 L189.2,97.2 L206.7,107.6 L223.2,134.2 L235.4,141.4 L228.9,153.4 L217.1,163.8 L216.7,184.6 L223.2,194.5 L216.7,210.6 L205.8,228.8 L189.7,242.8 L168.7,252.2 L154.8,258.4 L140.4,253.2 L119.5,248.6 L105.5,254.8 L99.4,255.8 L90.7,248.6 L71.9,243.4 L56.7,231.9 L28.3,232.4 L16.6,216.8 L9.2,208.0 L3.5,201.8 L4.4,182.0 L8.7,161.7 L17.4,153.4 L14.0,129.0 L17.9,120.6 L14.8,98.8 L22.7,72.8 L26.2,53.0 L30.5,38.5Z" />
+            <g class="art-pop" style="--i: 4"><circle class="map-halo s1" cx="109.9" cy="89.4" r="14" /><circle class="s1" cx="109.9" cy="89.4" r="6.5" /><text x="109.9" y="117.4" text-anchor="middle">Tacuarembó</text></g>
+            <g class="art-pop" style="--i: 8"><circle class="map-halo s2" cx="100.7" cy="251.2" r="14" /><circle class="s2" cx="100.7" cy="251.2" r="6.5" /><text x="100.7" y="230.2" text-anchor="middle">Montevideo</text></g>
+          </svg>
+          <p>También atención remota.</p>
+        </article>
+
+        <article class="card number-direct" data-reveal>
+          <div>
+            <h3>Trato directo</h3>
+            <p>Hablás con quienes desarrollan, sin intermediarios comerciales.</p>
+          </div>
+          <div class="inner direct" role="img" aria-label="Vos y quien desarrolla, conectados sin nadie en el medio">
+            <span class="direct-person"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="17" r="8" /><path d="M8,42 a16,14 0 0 1 32,0" /></svg>Vos</span>
+            <span class="direct-line" aria-hidden="true"><i></i></span>
+            <span class="direct-person direct-dev"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="17" r="8" /><path d="M8,42 a16,14 0 0 1 32,0" /></svg>Quien desarrolla</span>
+          </div>
+        </article>
       </div>
     </section>
 
     <!-- SOBRE NOSOTROS (incluye los diferenciales) -->
     <section id="nosotros" class="section">
-      <div class="container">
-        <div class="section-head">
-          <p class="kicker">Quiénes somos</p>
-          <h2>Sobre nosotros</h2>
+      <div class="section-head">
+        <h2>Sobre nosotros</h2>
+      </div>
+
+      <div class="bento about">
+        <article class="card" data-reveal>
+          <h3>Quiénes somos</h3>
+          <p>
+            GR Devs es una empresa pequeña de soluciones tecnológicas para negocios,
+            fundada por dos socios: Renato Lopez y Gianluca Puleri. No hay jerarquías ni
+            intermediarios: los dos participamos en las reuniones con clientes, el relevamiento,
+            el desarrollo y la documentación.
+          </p>
+        </article>
+        <article class="card" data-reveal>
+          <h3>A quién atendemos</h3>
+          <p>
+            Empresas, comercios, emprendimientos y profesionales de distintos rubros, sobre todo
+            negocios con procesos manuales, desorganizados o poco eficientes. Trabajamos en
+            Montevideo y Tacuarembó.
+          </p>
+        </article>
+        <article class="card" data-reveal>
+          <h3>Cómo usamos la IA</h3>
+          <p>
+            La IA es parte habitual de nuestro trabajo para investigar, planificar, programar,
+            revisar y acelerar tareas. Somos responsables de la calidad, la seguridad, las
+            pruebas, la documentación y el mantenimiento de lo que entregamos.
+          </p>
+        </article>
+
+        <ul class="card about-values" data-reveal>
+          <li class="inner">
+            <h3>Trato directo</h3>
+            <p>Hablás con quienes desarrollan, sin intermediarios comerciales.</p>
+          </li>
+          <li class="inner">
+            <h3>Alcance claro</h3>
+            <p>Cada proyecto arranca con alcance, plazo y precio por escrito, sin ambigüedad sobre qué se entrega.</p>
+          </li>
+          <li class="inner">
+            <h3>Problemas reales</h3>
+            <p>Partimos de un problema concreto de tu negocio, no de ideas abstractas de "digitalización".</p>
+          </li>
+          <li class="inner">
+            <h3>Relación a largo plazo</h3>
+            <p>Buscamos seguir acompañándote después de la entrega con mantenimiento, soporte y mejoras.</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- CLIENTES Y PROYECTOS -->
+    <section id="clientes" class="section">
+      <div class="section-head">
+        <p class="kicker">Portfolio</p>
+        <h2>Clientes y proyectos</h2>
+      </div>
+
+      <ul class="bento projects">
+        <li class="card" data-reveal>
+          <img class="project-logo" src="assets/clientes/re-second-hand.png" alt="Logo de ReSecondHand" />
+          <h3>ReSecondHand</h3>
+          <p>
+            Tienda de ropa de segunda mano. Resolvió con nosotros la gestión de más de 500
+            clientes que llevaba en fichas de papel.
+          </p>
+        </li>
+        <li class="card" data-reveal>
+          <span class="tag">Proyecto propio</span>
+          <h3>Cypher Clothing — tienda online</h3>
+          <p>
+            Marca de uno de los socios: venta online con dominio propio, pagos en línea y panel
+            para gestionar prendas y publicaciones.
+          </p>
+        </li>
+        <li class="card" data-reveal>
+          <span class="tag">Proyecto propio</span>
+          <h3>Cypher Clothing — app de gestión</h3>
+          <p>
+            Aplicación para computadoras con la marca organizada por áreas (diseño, productos,
+            marketing, ventas, dinero, identidad visual y archivos) y los datos sincronizados en
+            tiempo real entre computadoras.
+          </p>
+        </li>
+      </ul>
+    </section>
+
+    <!-- CONTACTO -->
+    <section id="contacto" class="section">
+      <div class="section-head">
+        <p class="kicker">Hablemos</p>
+        <h2>Contacto</h2>
+        <p class="section-intro">
+          Contanos brevemente qué necesitás. Respondemos dentro de las 24 horas hábiles.
+        </p>
+      </div>
+
+      <div class="contact-grid">
+        <div class="card whatsapp" data-reveal>
+          <h3 id="serviceTitle">Elegí un servicio y armamos el mensaje</h3>
+          <div class="chips" id="contactServices" role="group" aria-labelledby="serviceTitle">
+              <button type="button" class="chip" data-service="Sistemas de gestión personalizados" aria-pressed="false">Sistemas de gestión personalizados</button>
+              <button type="button" class="chip" data-service="Páginas web" aria-pressed="false">Páginas web</button>
+              <button type="button" class="chip" data-service="Tiendas online" aria-pressed="false">Tiendas online</button>
+              <button type="button" class="chip" data-service="Automatizaciones" aria-pressed="false">Automatizaciones</button>
+              <button type="button" class="chip" data-service="Integraciones entre plataformas" aria-pressed="false">Integraciones entre plataformas</button>
+              <button type="button" class="chip" data-service="Mantenimiento y soporte" aria-pressed="false">Mantenimiento y soporte</button>
+              <button type="button" class="chip" data-service="Mejoras de sistemas existentes" aria-pressed="false">Mejoras de sistemas existentes</button>
+          </div>
+          <div class="inner message">
+            <span class="message-title">Tu mensaje de WhatsApp</span>
+            <p id="waMessage" role="status">Hola, GR Devs. Quiero hacer una consulta.</p>
+          </div>
+          <div class="whatsapp-actions">
+            <a class="btn btn-primary" data-whatsapp="59891669505" href="https://wa.me/59891669505" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21l1.65-3.8a9 9 0 1 1 3.4 2.9L3 21" /><path d="M9 10a.5.5 0 0 0 1 0V9a.5.5 0 0 0-1 0v1a5 5 0 0 0 5 5h1a.5.5 0 0 0 0-1h-1a.5.5 0 0 0 0 1" /></svg>Enviar al +598 91 669 505</a>
+            <a class="btn btn-glass" data-whatsapp="59898648456" href="https://wa.me/59898648456" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21l1.65-3.8a9 9 0 1 1 3.4 2.9L3 21" /><path d="M9 10a.5.5 0 0 0 1 0V9a.5.5 0 0 0-1 0v1a5 5 0 0 0 5 5h1a.5.5 0 0 0 0-1h-1a.5.5 0 0 0 0 1" /></svg>Enviar al +598 98 648 456</a>
+          </div>
         </div>
 
-        <div class="about-grid">
-          <div class="about-narrative">
-            <h3>Quiénes somos</h3>
-            <p>
-              G&amp;R DEVS es una empresa de desarrollo de software formada por dos socios:
-              Renato Lopez y Gianluca Puleri. Trabajamos directamente con cada cliente, sin
-              intermediarios ni capas comerciales adicionales.
-            </p>
-            <h3>A quién atendemos</h3>
-            <p>
-              Pymes, comercios y profesionales independientes que necesitan una solución de
-              software concreta. No trabajamos con grandes corporaciones ni con proyectos sin
-              un problema definido.
-            </p>
-          </div>
-
-          <ul class="diff-list">
-            <li>
-              <h4>Trato directo</h4>
-              <p>Hablás con quien desarrolla, sin intermediarios comerciales.</p>
+        <div class="card contact-info" data-reveal>
+          <h3>Datos directos</h3>
+          <ul>
+            <li class="inner">
+              <strong>Email</strong>
+              <span class="copy-field">
+                <a href="mailto:renlopez08@gmail.com">renlopez08@gmail.com</a>
+                <button type="button" class="copy-btn" data-copy-value="renlopez08@gmail.com" aria-label="Copiar email renlopez08@gmail.com">Copiar</button>
+              </span>
+              <span class="copy-field">
+                <a href="mailto:gphgian@gmail.com">gphgian@gmail.com</a>
+                <button type="button" class="copy-btn" data-copy-value="gphgian@gmail.com" aria-label="Copiar email gphgian@gmail.com">Copiar</button>
+              </span>
             </li>
-            <li>
-              <h4>Alcance claro</h4>
-              <p>Cada proyecto arranca con un alcance definido por escrito, sin ambigüedad sobre qué se entrega.</p>
+            <li class="inner">
+              <strong>WhatsApp</strong>
+              <a href="https://wa.me/59891669505" target="_blank" rel="noopener">+598 91 669 505</a>
+              <a href="https://wa.me/59898648456" target="_blank" rel="noopener">+598 98 648 456</a>
             </li>
-            <li>
-              <h4>Soluciones para negocios</h4>
-              <p>Trabajamos sobre problemas concretos, no sobre ideas abstractas de "digitalización".</p>
-            </li>
-            <li>
-              <h4>Soporte post-entrega incluido</h4>
-              <p>Dos meses de correcciones y ajustes después de cada entrega, sin costo adicional.</p>
+            <li class="inner">
+              <strong>Zona</strong>
+              <span>Montevideo y Tacuarembó, Uruguay. También atención remota.</span>
             </li>
           </ul>
         </div>
-      </div>
-    </section>
 
-    <!-- CLIENTES / CONFIANZA -->
-    <section id="clientes" class="section section-alt">
-      <div class="container">
-        <div class="section-head">
-          <p class="kicker">Confianza</p>
-          <h2>Confían en nosotros</h2>
-        </div>
-        <div class="trust-case">
-          <img class="trust-logo" src="assets/clientes/re-second-hand.png" alt="Logo de ReSecondHand" />
-          <p class="trust-text">
-            <strong>ReSecondHand</strong>, tienda de ropa de segunda mano, resolvió con nosotros
-            la gestión de más de 500 clientes que llevaba en fichas de papel.
-          </p>
-        </div>
-      </div>
-    </section>
+        <form class="card contact-form" id="contactForm" data-reveal novalidate>
+          <h3>Escribinos</h3>
 
-    <!-- CTA FINAL / CONTACTO -->
-    <section id="contacto" class="section section-dark">
-      <div class="container">
-        <div class="section-head">
-          <p class="kicker kicker-inverse">Hablemos</p>
-          <h2>Contacto</h2>
-          <p class="section-intro">
-            Contanos brevemente qué necesitás. Respondemos dentro de las 24 horas hábiles.
-          </p>
-        </div>
+          <label for="nombre">Nombre</label>
+          <input type="text" id="nombre" name="nombre" autocomplete="name" required />
 
-        <div class="contact-grid">
+          <label for="email">Email</label>
+          <input type="email" id="email" name="email" autocomplete="email" required />
 
-          <div class="contact-info">
-            <h3>Datos directos</h3>
-            <ul>
-              <li>
-                <strong>Email:</strong>
-                <span class="copy-field">
-                  <a href="mailto:renlopez08@gmail.com">renlopez08@gmail.com</a>
-                  <button type="button" class="copy-btn" data-copy-value="renlopez08@gmail.com" aria-label="Copiar email renlopez08@gmail.com">Copiar</button>
-                </span>
-                <span class="copy-field">
-                  <a href="mailto:gphgian@gmail.com">gphgian@gmail.com</a>
-                  <button type="button" class="copy-btn" data-copy-value="gphgian@gmail.com" aria-label="Copiar email gphgian@gmail.com">Copiar</button>
-                </span>
-              </li>
-              <li>
-                <strong>WhatsApp:</strong>
-                <a href="https://wa.me/59891669505" target="_blank" rel="noopener">+598 91 669 505</a><br>
-                <a href="https://wa.me/59898648456" target="_blank" rel="noopener">+598 98 648 456</a>
-              </li>
-              <li>
-                <strong>Modalidad:</strong>
-                Atención remota. Montevideo, Uruguay.
-              </li>
-            </ul>
-          </div>
+          <label for="empresa">Empresa (opcional)</label>
+          <input type="text" id="empresa" name="empresa" autocomplete="organization" />
 
-          <form class="contact-form" id="contactForm" novalidate>
-            <h3>Escribinos</h3>
+          <label for="mensaje">Contanos tu proyecto</label>
+          <textarea id="mensaje" name="mensaje" rows="5" required></textarea>
 
-            <label for="nombre">Nombre</label>
-            <input type="text" id="nombre" name="nombre" autocomplete="name" required />
+          <p class="form-note" id="formNote" role="status"></p>
 
-            <label for="email">Email</label>
-            <input type="email" id="email" name="email" autocomplete="email" required />
-
-            <label for="empresa">Empresa (opcional)</label>
-            <input type="text" id="empresa" name="empresa" autocomplete="organization" />
-
-            <label for="mensaje">Contanos tu proyecto</label>
-            <textarea id="mensaje" name="mensaje" rows="5" required></textarea>
-
-            <p class="form-note" id="formNote" role="status"></p>
-
-            <button type="submit" class="btn btn-primary">Enviar consulta</button>
-          </form>
-
-        </div>
+          <button type="submit" class="btn btn-primary">Enviar consulta</button>
+        </form>
       </div>
     </section>
 
   </main>
 
   <footer class="site-footer">
-    <div class="container footer-inner">
+    <div class="footer-inner">
       <div>
         <p class="footer-logo">
-          <img class="logo-img" src="assets/logo.png" alt="" />
-          <span class="logo-word"><strong>G&amp;R</strong> DEVS</span>
+          <img class="logo-img" src="assets/logo-gr.svg" alt="" />
+          <span class="logo-word"><strong>GR</strong> Devs</span>
         </p>
-        <p>Desarrollo de software para negocios.</p>
+        <p>Soluciones tecnológicas para negocios.</p>
       </div>
 
       <nav aria-label="Navegación del pie de página">
         <ul>
           <li><a href="#inicio">Inicio</a></li>
-          <li><a href="#nosotros">Sobre nosotros</a></li>
           <li><a href="#servicios">Servicios</a></li>
           <li><a href="#proceso">Cómo trabajamos</a></li>
-          <li><a href="#clientes">Clientes</a></li>
+          <li><a href="#numeros">En números</a></li>
+          <li><a href="#nosotros">Sobre nosotros</a></li>
+          <li><a href="#clientes">Proyectos</a></li>
           <li><a href="#contacto">Contacto</a></li>
         </ul>
       </nav>
@@ -329,8 +616,8 @@
       </div>
     </div>
 
-    <div class="container footer-bottom">
-      <p>&copy; <span id="year"></span> G&amp;R DEVS. Todos los derechos reservados.</p>
+    <div class="footer-bottom">
+      <p>&copy; <span id="year"></span> GR Devs. Todos los derechos reservados.</p>
     </div>
   </footer>
 

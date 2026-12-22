@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="cielo" x1="0" y1="0" x2="0.35" y2="1">
+      <stop offset="0" stop-color="#0c1838" />
+      <stop offset="0.5" stop-color="#0a1126" />
+      <stop offset="1" stop-color="#05070c" />
+    </linearGradient>
+    <radialGradient id="luz" cx="0.24" cy="0.2" r="0.5">
+      <stop offset="0" stop-color="#3f73e6" stop-opacity="0.36" />
+      <stop offset="0.5" stop-color="#2b59c3" stop-opacity="0.17" />
+      <stop offset="1" stop-color="#2b59c3" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="luz2" cx="0.86" cy="0.42" r="0.42">
+      <stop offset="0" stop-color="#7c9bef" stop-opacity="0.34" />
+      <stop offset="1" stop-color="#7c9bef" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="d1" x1="0" y1="0" x2="1" y2="0.6">
+      <stop offset="0" stop-color="#2f5fce" stop-opacity="0.6" />
+      <stop offset="0.6" stop-color="#16285a" stop-opacity="0.7" />
+      <stop offset="1" stop-color="#0c1530" stop-opacity="0.75" />
+    </linearGradient>
+    <linearGradient id="d2" x1="1" y1="0" x2="0" y2="0.8">
+      <stop offset="0" stop-color="#4a78e0" stop-opacity="0.45" />
+      <stop offset="0.5" stop-color="#132350" stop-opacity="0.85" />
+      <stop offset="1" stop-color="#0a1126" stop-opacity="0.95" />
+    </linearGradient>
+    <linearGradient id="d3" x1="0" y1="0" x2="1" y2="0.7">
+      <stop offset="0" stop-color="#1b3778" stop-opacity="0.95" />
+      <stop offset="0.5" stop-color="#0c1531" />
+      <stop offset="1" stop-color="#05070c" />
+    </linearGradient>
+  </defs>
+  <rect width="1920" height="1080" fill="url(#cielo)" />
+  <rect width="1920" height="1080" fill="url(#luz)" />
+  <rect width="1920" height="1080" fill="url(#luz2)" />
+  <path d="M0 560C260 450 470 470 720 560S1240 720 1500 600 1800 430 1920 420V1080H0Z" fill="url(#d1)" opacity="0.55" />
+  <path d="M0 760C320 820 560 690 860 680S1360 820 1600 760 1840 640 1920 620V1080H0Z" fill="url(#d2)" opacity="0.7" />
+  <path d="M0 900C240 840 520 880 820 930S1380 940 1920 830V1080H0Z" fill="url(#d3)" />
+</svg>

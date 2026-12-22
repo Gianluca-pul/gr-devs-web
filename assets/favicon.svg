@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="187 164 880 880">
+  <rect x="187" y="164" width="880" height="880" rx="180" fill="#05070c" />
+  <g fill="none" stroke="#e8ebf2" stroke-linecap="round" stroke-linejoin="round">
+    <path stroke-width="24" d="M627,414.5 H514 L370,557 V651 L459,742.5 H576 L619,699 V592.5 H540 L528,597" />
+    <path stroke-width="25" d="M613,503.5 H501 L435,571 V642 L470,675.5 H569" />
+    <path stroke-width="25" d="M962,737 L936,752.5 H872 L732,615 V592.5 H854 L872,568 L810,503.5 H678.5 V837" />
+    <path stroke-width="16" d="M340,392 L350,375 A330,330 0 0 1 523,261.5 L540.5,266" />
+    <path stroke-width="16" d="M713,266 L731,261.5 A330,330 0 0 1 904,375 L914,392" />
+    <path stroke-width="16" d="M298,464 L286,478 A365,365 0 0 0 284,732 L292,737" />
+    <path stroke-width="16" d="M955,464 L968,478 A365,365 0 0 1 970,732 L962,737" />
+    <path stroke-width="16" d="M541,956 L523,953 A335,335 0 0 1 345,835 L333,811" />
+    <path stroke-width="16" d="M920,811 L909,835 A335,335 0 0 1 731,953 L715,956" />
+    <path stroke-width="16" d="M298,463.5 H386 L441,407 V345 H539.5 V266" />
+    <path stroke-width="17" d="M711.5,266 V406 L810,503.5" />
+    <path stroke-width="16" d="M955,464 H853 L787,399 V348" />
+    <path stroke-width="21" d="M626.5,237 V415" />
+    <path stroke-width="20" d="M626,972 V784" />
+    <path stroke-width="16" d="M315,570 L330,567 H370" />
+    <path stroke-width="16" d="M309,655 H370" />
+    <path stroke-width="16" d="M292,737 H369 L441,809 H562 V880 H472" />
+    <path stroke-width="16" d="M940,568 V656 H860" />
+    <path stroke-width="16" d="M777,895 V768" />
+  </g>
+  <g fill="#e8ebf2">
+    <circle cx="627" cy="415" r="27" />
+    <circle cx="528" cy="597" r="20" />
+    <circle cx="613" cy="504" r="22" />
+    <circle cx="679" cy="837" r="22" />
+    <circle cx="962" cy="737" r="22" />
+    <circle cx="340" cy="392" r="22" />
+    <circle cx="540.5" cy="266" r="21.5" />
+    <circle cx="713" cy="266" r="21" />
+    <circle cx="914" cy="392" r="22" />
+    <circle cx="298" cy="464" r="21.5" />
+    <circle cx="292" cy="737" r="21.5" />
+    <circle cx="955" cy="464" r="22" />
+    <circle cx="541" cy="956" r="22" />
+    <circle cx="333" cy="811" r="22" />
+    <circle cx="920" cy="811" r="22" />
+    <circle cx="715" cy="956" r="22" />
+    <circle cx="787" cy="348" r="20" />
+    <circle cx="627" cy="237" r="27" />
+    <circle cx="627" cy="784" r="21.5" />
+    <circle cx="627" cy="972" r="27" />
+    <circle cx="315" cy="570" r="20" />
+    <circle cx="309" cy="655" r="14.5" />
+    <circle cx="472" cy="880" r="20" />
+    <circle cx="940" cy="568" r="19" />
+    <circle cx="860" cy="656" r="19" />
+    <circle cx="777" cy="895" r="11" />
+    <circle cx="777" cy="768" r="20" />
+  </g>
+</svg>
